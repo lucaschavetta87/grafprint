@@ -1,0 +1,15 @@
+# Dependencias y build de Next.js
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Variables de entorno y claves
+.env
+.env.local
+.env.*.local
+
+# Logs y sistema
+npm-debug.log*
+.DS_Store

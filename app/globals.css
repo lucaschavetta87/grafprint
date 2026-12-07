@@ -1,0 +1,371 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   SISTEMA DE DISEÑO — VARIABLES
+   -----------------------------------------------------------------------------
+   El tema se aplica con [data-theme] en <html>. Todo el sistema lee estas
+   variables, así que cambiar un color es cambiar un token, no 200 estilos.
+   Los tokens en TypeScript viven en lib/theme.ts (mismos valores que acá).
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card-alt: #243449;
+  --inner-box: #0f172a;
+  --input-bg: #0b1220;
+
+  --text: #f8fafc;
+  --text-strong: #ffffff;
+  --subtext: #94a3b8;
+  --muted: #64748b;
+
+  --border: #334155;
+  --border-strong: #475569;
+  --row-border: #1e293b;
+  --hover: rgba(255, 255, 255, 0.06);
+  --overlay: rgba(2, 6, 23, 0.78);
+
+  --accent: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-ring: rgba(99, 102, 241, 0.35);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --mayorista: #8b5cf6;
+  --minorista: #10b981;
+  --promo: #f43f5e;
+
+  --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --card-alt: #f8fafc;
+  --inner-box: #f8fafc;
+  --input-bg: #ffffff;
+
+  --text: #0f172a;
+  --text-strong: #020617;
+  --subtext: #475569;
+  --muted: #94a3b8;
+
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --row-border: #f1f5f9;
+  --hover: #f1f5f9;
+  --overlay: rgba(15, 23, 42, 0.55);
+
+  /* En fondo blanco los tonos base pierden contraste: se oscurecen. */
+  --success: #059669;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #2563eb;
+  --mayorista: #7c3aed;
+  --minorista: #047857;
+  --promo: #e11d48;
+
+  --shadow-card: 0 12px 28px -14px rgba(15, 23, 42, 0.28);
+}
+
+/* =============================================================================
+   BASE
+   ========================================================================== */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Foco visible para navegación por teclado (accesibilidad) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* =============================================================================
+   FORMULARIOS
+   Se mantienen con !important porque los componentes traen estilos inline:
+   así el tema manda sobre el valor por defecto sin tocar cada componente.
+   ========================================================================== */
+
+input,
+select,
+textarea {
+  background-color: var(--input-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  outline: none;
+  font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* Campos con más aire (login y formularios destacados).
+   Necesitan !important porque la regla global de inputs lo fija. */
+.campo-alto {
+  padding: 13px 14px !important;
+  font-size: 16px !important;
+}
+
+.campo-centrado {
+  text-align: center;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted) !important;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =============================================================================
+   UTILIDADES DE LAYOUT RESPONSIVE
+   (complementan al JS isMobile; permiten resolver lo structural con CSS)
+   ========================================================================== */
+
+.tarjeta {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Contenido principal: padding que se adapta solo al ancho */
+.contenido-principal {
+  padding: 28px 32px;
+}
+
+/* Tablas con encabezado fijo: indispensable en listas largas */
+.tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--card);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--subtext);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+.tabla tbody tr {
+  border-bottom: 1px solid var(--row-border);
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--hover);
+}
+
+.etiqueta {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtext);
+}
+
+.precio {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+}
+
+.numero {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@keyframes brilloCargando {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@keyframes toastEntra {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Elementos que solo aparecen en pantallas grandes / pequeñas.
+   Llevan !important porque los componentes traen `display` en estilos inline
+   y, al ser inline, gana contra la regla de clase. */
+.solo-escritorio {
+  display: initial !important;
+}
+.solo-movil {
+  display: none !important;
+}
+
+@media (max-width: 1024px) {
+  .contenido-principal {
+    padding: 20px 20px;
+  }
+}
+
+/* Barra inferior de navegación: visible en móvil y tablet, nunca en escritorio.
+   En escritorio (>1024px) corre la sidebar lateral. */
+.barra-inferior {
+  display: flex !important;
+}
+
+@media (min-width: 1025px) {
+  .barra-inferior {
+    display: none !important;
+  }
+}
+
+/* Deja espacio al final del contenido para que la barra no tape el último
+   renglón de las listas (y respeta el gesto inferior del iPhone). */
+@media (max-width: 1024px) {
+  .con-barra-inferior {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .contenido-principal {
+    padding: 14px 14px;
+  }
+
+  .solo-escritorio {
+    display: none !important;
+  }
+
+  .solo-movil {
+    display: flex !important;
+  }
+}
+
+/* =============================================================================
+   SCROLLBAR
+   ========================================================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+  background-clip: content-box;
+}
+
+/* =============================================================================
+   IMPRESIÓN
+   Solo afecta a los tickets y catálogos marcados: antes se blanqueaba TODO el
+   documento, lo que dejaba los tickets con fondos oscuros al imprimir.
+
+   OJO: `.no-imprimir` tiene que vivir DENTRO de `@media print`. Si queda fuera,
+   sus elementos se ocultan también en pantalla: por eso no se veían el diálogo
+   de confirmación al borrar ni la barra superior.
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-imprimir {
+    display: none !important;
+  }
+
+  .ticket-print,
+  .ticket-print * {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border-color: #000000 !important;
+    text-shadow: none !important;
+  }
+}
