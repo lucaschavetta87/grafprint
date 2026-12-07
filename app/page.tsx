@@ -166,15 +166,41 @@ export default function Home() {
           }}
         >
           <div style={{ textAlign: "center", marginBottom: "6px" }}>
-            <div style={{
-              width: "56px", height: "56px", margin: "0 auto 14px", borderRadius: "16px",
-              background: "linear-gradient(180deg, #4f46e5 0%, #6366f1 100%)",
-              display: "flex", alignItems: "center", justifyContent: "center", fontSize: "26px"
-            }}>📚</div>
+  <div
+    style={{
+      width: "84px",
+      height: "84px",
+      margin: "0 auto 12px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <img
+      src="/logo.png"
+      alt="Logo Grafprint"
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "contain",
+      }}
+    />
+  </div>
 
-            <h1 style={{ fontWeight: 800, margin: "0 0 4px", fontSize: isMobile ? "1.35rem" : "1.6rem", color: theme.text }}>{APP_TITLE}</h1>
-            <p style={{ margin: 0, fontSize: "0.82rem", color: theme.subtext }}>Sistema de gestión</p>
-          </div>
+  <h1
+    style={{
+      fontWeight: 800,
+      margin: "0 0 4px",
+      fontSize: isMobile ? "1.35rem" : "1.6rem",
+      color: theme.text,
+    }}
+  >
+    {APP_TITLE}
+  </h1>
+  <p style={{ margin: 0, fontSize: "0.82rem", color: theme.subtext }}>
+    Sistema de gestión
+  </p>
+</div>
 
           <input
             type="text" placeholder="Usuario" autoComplete="username" aria-label="Usuario" value={user}
